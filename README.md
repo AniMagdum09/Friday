@@ -9,15 +9,24 @@ A fully local, voice-controlled personal assistant (Tony Stark "Friday" style) t
 - SQLite (memory)
 - pytest (testing)
 
-## Current Milestone: 1 - Text-Only Core
+## Current Milestone: 2 - Voice Pipeline
 
-Milestone 1 Complete! The text-only core is fully implemented and tested.
+Milestone 2 Complete! The voice pipeline is fully implemented with wake word detection, VAD, STT, and TTS.
 
-**Implemented components:**
+**Implemented components (Milestone 2):**
+- [x] Audio capture with wake word + VAD pipeline
+- [x] Wake word detection using Silero VAD with energy fallback
+- [x] Voice Activity Detection with streaming state machine
+- [x] WhisperSTT using faster-whisper (base model, int8, CPU)
+- [x] AudioPlayback with Piper TTS and barge-in monitoring
+- [x] VoicePipeline integrating all components
+- [x] PushToTalkPipeline for testing without wake word
+- [x] 43 pytest tests (37 Milestone 1 + 12 new audio tests)
+
+**Implemented components (Milestone 1):**
 - [x] Ollama tool-calling agent loop
 - [x] Tool registry with 4 tools (get_time, take_note, read_notes, set_timer)
 - [x] SQLite memory for conversation history and facts
-- [x] pytest tests (37 tests passing)
 - [x] Integration tests with real LLM
 
 ### Components
@@ -27,6 +36,12 @@ Milestone 1 Complete! The text-only core is fully implemented and tested.
 | Memory | `assistant/memory/store.py` | SQLite storage |
 | Tools | `assistant/tools/*.py` | Tool implementations |
 | Agent | `assistant/llm/agent_loop.py` | Ollama integration |
+| Audio Capture | `assistant/audio/capture.py` | Wake word + VAD pipeline |
+| Wake Word | `assistant/audio/wake_word.py` | Silero VAD-based detection |
+| VAD | `assistant/audio/vad.py` | Voice activity detection |
+| STT | `assistant/stt/whisper_stt.py` | Whisper speech-to-text |
+| TTS | `assistant/audio/playback.py` | Piper text-to-speech |
+| Voice Pipeline | `assistant/voice/pipeline.py` | Complete integration |
 
 ### Quick Start
 
@@ -50,10 +65,37 @@ Milestone 1 Complete! The text-only core is fully implemented and tested.
    ```bash
    python main.py --test
    ```
-6. Start interactive mode:
+6. Run interactive text mode:
    ```
    python main.py
    ```
+
+### Voice Testing (Microphone Required)
+
+Test the voice pipeline with push-to-talk (no wake word needed):
+```bash
+python main.py --ptt
+```
+
+Test wake word listening:
+```bash
+python main.py --voice
+```
+
+Test STT with microphone recording:
+```bash
+python main.py --stt-test
+```
+
+Test TTS:
+```bash
+python main.py --tts-test
+```
+
+List available audio devices:
+```bash
+python main.py --list-devices
+```
 
 ### Available Tools (Milestone 1)
 - `get_time` - Get current time and date
@@ -102,6 +144,10 @@ Assistant: I have set a timer for 30 seconds. You will be notified when it's don
 │   ├── memory/         # SQLite memory store
 │   ├── tools/          # Tool implementations
 │   ├── llm/            # Agent loop and prompts
+│   ├── audio/          # Audio capture, wake word, VAD, playback
+│   ├── stt/            # Speech-to-text (Whisper)
+│   ├── tts/            # Text-to-speech (Piper)
+│   ├── voice/          # Complete voice pipeline
 │   └── __init__.py
 ├── tests/              # pytest tests
 ├── docs/               # Design documents

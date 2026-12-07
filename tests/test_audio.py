@@ -274,12 +274,13 @@ class TestWhisperSTT:
     """Tests for WhisperSTT."""
 
     def test_init_model_sizes(self):
-        """Test different model sizes are valid."""
+        """Test different model sizes are valid without loading actual models."""
         from assistant.stt.whisper_stt import WhisperSTT
 
-        for size in WhisperSTT.MODEL_SIZES:
-            stt = WhisperSTT(model_size=size, device="cpu", compute_type="int8")
-            assert stt.model_size == size
+        with patch.object(WhisperSTT, '_init_model'):
+            for size in WhisperSTT.MODEL_SIZES:
+                stt = WhisperSTT(model_size=size, device="cpu", compute_type="int8")
+                assert stt.model_size == size
 
     def test_get_metrics(self):
         """Test metrics are returned correctly."""
@@ -306,9 +307,10 @@ class TestWhisperSTT:
         from assistant.config import Config
 
         config = Config()
-        stt = WhisperSTT.create_from_config(config, model_size="tiny")
+        with patch.object(WhisperSTT, '_init_model'):
+            stt = WhisperSTT.create_from_config(config, model_size="tiny")
 
-        assert stt.model_size == "tiny"
+            assert stt.model_size == "tiny"
 
 
 class TestVoicePipeline:

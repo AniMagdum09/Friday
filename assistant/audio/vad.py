@@ -4,6 +4,10 @@ import numpy as np
 from typing import Generator, Optional, List
 import threading
 import time
+import warnings
+
+# Suppress Silero VAD deprecation warning about importlib.resources.path
+warnings.filterwarnings("ignore", category=DeprecationWarning, module="silero_vad")
 
 
 class VoiceActivityDetector:

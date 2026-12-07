@@ -12,12 +12,17 @@ import os
 import sys
 
 try:
-    import piper
-    from piper.voice import PiperVoice
+    from piper_tts import PiperVoice
     HAS_PIPER = True
 except ImportError:
-    HAS_PIPER = False
-    PiperVoice = None
+    try:
+        # Fallback to old package name for older versions
+        import piper
+        from piper.voice import PiperVoice
+        HAS_PIPER = True
+    except ImportError:
+        HAS_PIPER = False
+        PiperVoice = None
 
 from assistant.config import Config
 
