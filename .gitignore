@@ -1,1 +1,13 @@
-__pycache__/\n*.pyc\n*.pyo\ndata/\n*.db\n.idea/\nvenv/
+__pycache__/
+*.pyc
+*.pyo
+data/
+*.db
+.idea/
+venv/
+*.egg-info/
+dist/
+build/
+.eggdist/*.egg
+.DS_Store
+Thumbs.db
