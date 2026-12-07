@@ -104,8 +104,7 @@ Be concise but thorough. If unsure, ask for clarification or say you can't do th
 
         risk_level = self.registry.get_risk_level(tool_name)
 
-        # For 'confirm' tools, we would need user confirmation
-        # For now, all our tools are 'safe', so we execute directly
+        # Blocked tools never execute
         if risk_level == "blocked":
             return {
                 "role": "tool",
@@ -113,8 +112,23 @@ Be concise but thorough. If unsure, ask for clarification or say you can't do th
                 "tool_use_id": None
             }
 
-        # Execute the tool
+        # Execute the tool through the registry (which handles confirm flow)
         result = self.registry.execute(tool_name, memory=self.memory, **tool_args)
+
+        # Handle confirmation needed
+        if result.get("success") is False and result.get("needs_confirmation"):
+            # Return a proper tool result that the LLM can understand
+            return {
+                "role": "tool",
+                "tool_name": tool_name,
+                "content": json.dumps({
+                    "error": result.get("error", "Confirmation required"),
+                    "needs_confirmation": True
+                }),
+                "tool_use_id": tool_call.get("id"),
+                "arguments": tool_args,
+                "requires_confirmation": True
+            }
 
         # Format result for the LLM
         # Tool returns {success: True, ...data...} or {success: False, error: "..."}
