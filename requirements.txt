@@ -1,0 +1,15 @@
+# Voice Assistant Requirements
+# Core dependencies
+requests>=2.31.0
+pytest>=7.0.0
+pytest-cov>=4.0.0
+
+# Audio processing (Milestone 2)
+# faster-whisper>=1.0.0
+# openwew WakeWord integration handled separately
+
+# ML models
+# ollama handles model inference locally
+
+# Testing
+# pytest-cov already included
