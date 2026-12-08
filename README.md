@@ -87,6 +87,7 @@ A fully local, voice-controlled personal assistant (Tony Stark "Friday" style) t
 |-----------|-------|-------------|
 | `test_safety.py` | 21 | Safety layer, audit log, allowlist checks |
 | `test_asr_normalizer.py` | 21 | ASR normalization functionality |
+| `test_safety_integration.py` | 6 | Safety integration with registry |
 | `test_tools.py` | 28 | Individual tool implementations |
 | `test_memory.py` | 6 | SQLite memory store |
 | `test_agent_loop.py` | 6 | Agent loop and Ollama integration |
