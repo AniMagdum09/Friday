@@ -437,3 +437,39 @@
 {"timestamp": "2026-12-08T00:51:35.756914Z", "tool": "get_time", "arguments": {}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "None"}
 {"timestamp": "2026-12-08T00:51:49.065638Z", "tool": "set_timer", "arguments": {"label": "alarm", "seconds": 420}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "Timer set: alarm for 7 minutes 0 seconds (ID: 6)"}
 {"timestamp": "2026-12-08T00:51:57.404692Z", "tool": "get_time", "arguments": {}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "None"}
+{"timestamp": "2026-12-08T05:33:51.062980Z", "tool": "get_time", "arguments": {}, "risk_level": "unknown", "confirmed": false, "success": false, "result_summary": "Unknown tool"}
+{"timestamp": "2026-12-08T05:33:51.283421Z", "tool": "get_time", "arguments": {}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "None"}
+{"timestamp": "2026-12-08T05:33:51.298913Z", "tool": "take_note", "arguments": {"content": "Buy groceries"}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "Note saved: \"Untitled\" (ID: 1)"}
+{"timestamp": "2026-12-08T05:33:56.465350Z", "tool": "get_time", "arguments": {}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "None"}
+{"timestamp": "2026-12-08T05:33:56.490125Z", "tool": "take_note", "arguments": {"content": "Test note"}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "Note saved: \"Untitled\" (ID: 1)"}
+{"timestamp": "2026-12-08T05:33:56.491631Z", "tool": "read_notes", "arguments": {}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "Found 1 note(s):\n- [1] Untitled: Test note"}
+{"timestamp": "2026-12-08T05:33:57.154304Z", "tool": "open_app", "arguments": {"app_name": "notepad.exe"}, "risk_level": "confirm", "confirmed": false, "success": false, "result_summary": "Confirmation needed"}
+{"timestamp": "2026-12-08T05:33:57.175416Z", "tool": "open_app", "arguments": {"app_name": "notepad.exe"}, "risk_level": "confirm", "confirmed": true, "success": true, "result_summary": "Opened notepad"}
+{"timestamp": "2026-12-08T05:33:57.186935Z", "tool": "dangerous_tool", "arguments": {}, "risk_level": "blocked", "confirmed": false, "success": false, "result_summary": "Blocked by policy"}
+{"timestamp": "2026-12-08T05:38:02.415489Z", "tool": "get_time", "arguments": {}, "risk_level": "unknown", "confirmed": false, "success": false, "result_summary": "Unknown tool"}
+{"timestamp": "2026-12-08T05:38:02.591234Z", "tool": "get_time", "arguments": {}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "None"}
+{"timestamp": "2026-12-08T05:38:02.616471Z", "tool": "take_note", "arguments": {"content": "Buy groceries"}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "Note saved: \"Untitled\" (ID: 1)"}
+{"timestamp": "2026-12-08T05:38:05.695150Z", "tool": "get_time", "arguments": {}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "None"}
+{"timestamp": "2026-12-08T05:38:05.718847Z", "tool": "take_note", "arguments": {"content": "Test note"}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "Note saved: \"Untitled\" (ID: 1)"}
+{"timestamp": "2026-12-08T05:38:05.720846Z", "tool": "read_notes", "arguments": {}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "Found 1 note(s):\n- [1] Untitled: Test note"}
+{"timestamp": "2026-12-08T05:38:06.409835Z", "tool": "open_app", "arguments": {"app_name": "notepad.exe"}, "risk_level": "confirm", "confirmed": false, "success": false, "result_summary": "Confirmation needed"}
+{"timestamp": "2026-12-08T05:38:06.430432Z", "tool": "open_app", "arguments": {"app_name": "notepad.exe"}, "risk_level": "confirm", "confirmed": true, "success": true, "result_summary": "Opened notepad"}
+{"timestamp": "2026-12-08T05:38:06.441992Z", "tool": "dangerous_tool", "arguments": {}, "risk_level": "blocked", "confirmed": false, "success": false, "result_summary": "Blocked by policy"}
+{"timestamp": "2026-12-08T05:41:20.799416Z", "tool": "get_time", "arguments": {}, "risk_level": "unknown", "confirmed": false, "success": false, "result_summary": "Unknown tool"}
+{"timestamp": "2026-12-08T05:41:20.977636Z", "tool": "get_time", "arguments": {}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "None"}
+{"timestamp": "2026-12-08T05:41:20.995483Z", "tool": "take_note", "arguments": {"content": "Buy groceries"}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "Note saved: \"Untitled\" (ID: 1)"}
+{"timestamp": "2026-12-08T05:41:24.018961Z", "tool": "get_time", "arguments": {}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "None"}
+{"timestamp": "2026-12-08T05:41:24.041268Z", "tool": "take_note", "arguments": {"content": "Test note"}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "Note saved: \"Untitled\" (ID: 1)"}
+{"timestamp": "2026-12-08T05:41:24.043272Z", "tool": "read_notes", "arguments": {}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "Found 1 note(s):\n- [1] Untitled: Test note"}
+{"timestamp": "2026-12-08T05:41:25.011750Z", "tool": "open_app", "arguments": {"app_name": "notepad.exe"}, "risk_level": "confirm", "confirmed": false, "success": false, "result_summary": "Confirmation needed"}
+{"timestamp": "2026-12-08T05:41:25.030829Z", "tool": "open_app", "arguments": {"app_name": "notepad.exe"}, "risk_level": "confirm", "confirmed": true, "success": true, "result_summary": "Opened notepad"}
+{"timestamp": "2026-12-08T05:41:25.040339Z", "tool": "dangerous_tool", "arguments": {}, "risk_level": "blocked", "confirmed": false, "success": false, "result_summary": "Blocked by policy"}
+{"timestamp": "2026-12-08T05:46:04.212836Z", "tool": "get_time", "arguments": {}, "risk_level": "unknown", "confirmed": false, "success": false, "result_summary": "Unknown tool"}
+{"timestamp": "2026-12-08T05:46:04.379927Z", "tool": "get_time", "arguments": {}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "None"}
+{"timestamp": "2026-12-08T05:46:04.395663Z", "tool": "take_note", "arguments": {"content": "Buy groceries"}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "Note saved: \"Untitled\" (ID: 1)"}
+{"timestamp": "2026-12-08T05:46:07.511280Z", "tool": "get_time", "arguments": {}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "None"}
+{"timestamp": "2026-12-08T05:46:07.537385Z", "tool": "take_note", "arguments": {"content": "Test note"}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "Note saved: \"Untitled\" (ID: 1)"}
+{"timestamp": "2026-12-08T05:46:07.538390Z", "tool": "read_notes", "arguments": {}, "risk_level": "safe", "confirmed": false, "success": true, "result_summary": "Found 1 note(s):\n- [1] Untitled: Test note"}
+{"timestamp": "2026-12-08T05:46:08.207143Z", "tool": "open_app", "arguments": {"app_name": "notepad.exe"}, "risk_level": "confirm", "confirmed": false, "success": false, "result_summary": "Confirmation needed"}
+{"timestamp": "2026-12-08T05:46:08.225939Z", "tool": "open_app", "arguments": {"app_name": "notepad.exe"}, "risk_level": "confirm", "confirmed": true, "success": true, "result_summary": "Opened notepad"}
+{"timestamp": "2026-12-08T05:46:08.235923Z", "tool": "dangerous_tool", "arguments": {}, "risk_level": "blocked", "confirmed": false, "success": false, "result_summary": "Blocked by policy"}
