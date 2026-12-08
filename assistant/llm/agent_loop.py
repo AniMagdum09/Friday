@@ -11,13 +11,10 @@ from assistant.tools.registry import ToolRegistry
 class AgentLoop:
     """Agent loop that interacts with Ollama for tool calling."""
 
-    SYSTEM_PROMPT = """You are a helpful personal assistant. You can use tools to help users.
+    BASE_SYSTEM_PROMPT = """You are a helpful personal assistant. You can use tools to help users.
 
 Available tools:
-- get_time: Get the current time and date
-- take_note: Save a note for later retrieval
-- read_notes: Read all saved notes
-- set_timer: Set a timer for a specified duration
+{tools_section}
 
 When a user asks you to do something:
 1. If it's a simple query you can answer directly, do so
@@ -38,9 +35,20 @@ Be concise but thorough. If unsure, ask for clarification or say you can't do th
         self.registry = registry or ToolRegistry()
         self._conversation_history: List[Dict[str, Any]] = []
 
+    def _build_system_prompt(self) -> str:
+        """Build the system prompt with available tools descriptions."""
+        tools_descriptions = []
+        for name, schema in [(s["function"]["name"], s) for s in self.registry.get_schema()]:
+            desc = schema.get("description", "No description")
+            tools_descriptions.append(f"- {name}: {desc}")
+
+        tools_section = "\n".join(tools_descriptions) if tools_descriptions else "No tools available"
+        return self.BASE_SYSTEM_PROMPT.format(tools_section=tools_section)
+
     def _build_messages(self, user_input: str) -> List[Dict[str, str]]:
         """Build the message list for the LLM."""
-        messages = [{"role": "system", "content": self.SYSTEM_PROMPT}]
+        system_prompt = self._build_system_prompt()
+        messages = [{"role": "system", "content": system_prompt}]
 
         # Add conversation history
         for turn in self.memory.get_conversation_history():

@@ -51,6 +51,11 @@ TOOL_SCHEMA = [TOOL_SCHEMA_REMEMBER, TOOL_SCHEMA_RECALL]
 FUNCTION_NAMES = ["remember_fact", "recall_fact"]
 RISK_LEVEL = "safe"
 
+# Named exports for clarity
+MEMORY_SCHEMA = [TOOL_SCHEMA_REMEMBER, TOOL_SCHEMA_RECALL]
+REMEMBER_SCHEMA = TOOL_SCHEMA_REMEMBER
+RECALL_SCHEMA = TOOL_SCHEMA_RECALL
+
 
 def remember_fact_tool(memory: MemoryStore, fact: str, key: Optional[str] = None) -> Dict[str, Any]:
     """Store a fact for later recall.
