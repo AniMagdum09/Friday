@@ -9,6 +9,7 @@ from typing import Dict, Any, Optional, Callable, List
 from pathlib import Path
 
 from assistant.config import Config
+from assistant.audio.asr_normalizer import normalize_app
 
 
 class AuditLogger:
@@ -58,16 +59,37 @@ class SafetyManager:
         self._confirmation_callback = callback
 
     def is_app_allowed(self, app_name: str) -> bool:
-        """Check if an application is in the allowed list."""
+        """Check if an application is in the allowed list.
+
+        Applies ASR normalization to handle common transcription errors.
+        """
         if not app_name:
             return False
 
-        app_clean = os.path.basename(app_name.strip().lower())
-        if not app_clean.endswith(".exe"):
-            app_clean += ".exe"
+        # Apply ASR normalization to handle transcription errors
+        # e.g., "sitting" -> "setting" (if in allowlist)
+        normalized = normalize_app(app_name)
+
+        # Check against resolved executable / URI from APP_ALIASES
+        from assistant.tools.open_app import APP_ALIASES
+        resolved = APP_ALIASES.get(normalized.strip().lower())
 
         allowed = [a.lower() for a in self.config.app_allowlist]
-        return app_clean in allowed or app_name.strip().lower() in allowed
+
+        # Check direct normalized name or resolved path/URI
+        norm_lower = normalized.strip().lower()
+        if norm_lower in allowed:
+            return True
+
+        if resolved and resolved.lower() in allowed:
+            return True
+
+        # Check against allowlist using normalized name with .exe fallback for standard executables
+        normalized_clean = os.path.basename(norm_lower)
+        if not normalized_clean.endswith(".exe") and not "://" in normalized_clean:
+            normalized_clean += ".exe"
+
+        return normalized_clean in allowed
 
     def is_path_allowed(self, target_path: str) -> bool:
         """Check if target path is inside configured allowed folders (prevents path traversal)."""

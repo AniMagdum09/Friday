@@ -1,4 +1,4 @@
-"""Open application tool with allowlist security."""
+"""Open application tool with allowlist security and ASR normalization."""
 
 import subprocess
 import platform
@@ -6,11 +6,13 @@ import shutil
 import os
 from typing import Dict, Any, Optional
 
+from assistant.audio.asr_normalizer import normalize_app
+
 TOOL_SCHEMA = {
     "type": "function",
     "function": {
         "name": "open_app",
-        "description": "Open an application by name. Only allows applications from a predefined allowlist for security. Common alternatives: 'spotify' for 'Spotify', 'chrome' for 'Google Chrome'.",
+        "description": "Open an application by name. Only allows applications from a predefined allowlist for security. Common alternatives: 'spotify' for 'Spotify', 'chrome' for 'Google Chrome'. ASR normalization applied to handle transcription errors.",
         "parameters": {
             "type": "object",
             "properties": {
@@ -47,6 +49,33 @@ APP_ALIASES = {
     "terminal": None,  # Will be determined by platform
     "cmd": "cmd.exe",
     "command prompt": "cmd.exe",
+
+    # ASR error variants and alternative names
+    # "setting" often mis-transcribed as "sitting"
+    "setting": "ms-settings://",
+    "settings": "ms-settings://",  # Plural form
+    "sitting": "ms-settings://",  # ASR error variant - will be normalized
+
+    # Calculator variants
+    "calc": "Calculator.exe",
+    "calculatior": "Calculator.exe",  # ASR error
+
+    # File explorer variants
+    "explorer": "explorer.exe",
+    "file explorer": "explorer.exe",
+
+    # Microsoft Office / Outlook
+    "outlook": "Outlook.exe",
+    "email": "Outlook.exe",
+
+    # Web browsers
+    "youtube": "chrome.exe",  # YouTube opens in default browser
+
+    # Task Manager and System tools
+    "task manager": "taskmgr.exe",
+    "taskmgr": "taskmgr.exe",
+    "task manager": "taskmgr.exe",
+    "system monitor": "taskmgr.exe",
 }
 
 
@@ -74,13 +103,21 @@ def _get_default_terminal() -> Optional[str]:
 def _resolve_app_name(app_name: str) -> Optional[str]:
     """Resolve an app name to an executable path.
 
+    Applies ASR normalization to handle common transcription errors.
+
     Returns the executable name/path or None if not found.
     """
-    normalized = app_name.lower().strip()
+    if not app_name:
+        return None
+
+    # Apply ASR normalization to handle transcription errors
+    # e.g., "sitting" -> "setting"
+    normalized = normalize_app(app_name)
 
     # Check aliases first
-    if normalized in APP_ALIASES:
-        result = APP_ALIASES[normalized]
+    normalized_lower = normalized.lower().strip()
+    if normalized_lower in APP_ALIASES:
+        result = APP_ALIASES[normalized_lower]
         if result is None:
             return _get_default_terminal()
         return result
@@ -137,10 +174,24 @@ def open_app_tool(
     Returns:
         Dict with success status and message
     """
+    if not app_name:
+        return {
+            "success": False,
+            "error": "No application name provided"
+        }
+
     system = platform.system()
 
     try:
-        # Check if app is allowed
+        # Normalize app name (handles ASR errors like "sitting" -> "setting")
+        normalized_name = normalize_app(app_name)
+
+        # Check if app is in allowlist
+        from assistant.config import Config
+        config = Config()
+        allowed_exes = [exe.lower() for exe in config.app_allowlist]
+
+        # Resolve the normalized name to get executable
         resolved_exec = _resolve_app_name(app_name)
 
         if resolved_exec is None:
@@ -149,12 +200,20 @@ def open_app_tool(
                 "error": f"Application '{app_name}' not found or not in allowed applications list."
             }
 
+        # Check against allowlist - resolve executable name for comparison
+        exec_name_lower = resolved_exec.lower()
+        if exec_name_lower not in allowed_exes:
+            return {
+                "success": False,
+                "error": f"Application '{app_name}' is not in the allowed applications list."
+            }
+
         executable = shutil.which(resolved_exec)
 
         if not executable:
             return {
                 "success": False,
-                "error": f"Could not locate executable for '{app_name}'. Make sure the application is installed."
+                "error": f"Could not locate executable for '{normalized_name}'. Make sure the application is installed."
             }
 
         # Open the application
@@ -174,7 +233,7 @@ def open_app_tool(
             except Exception as e:
                 return {
                     "success": False,
-                    "error": f"Failed to open {app_name}: {str(e)}"
+                    "error": f"Failed to open {normalized_name}: {str(e)}"
                 }
 
         elif system == "Darwin":  # macOS
@@ -187,7 +246,7 @@ def open_app_tool(
             except Exception as e:
                 return {
                     "success": False,
-                    "error": f"Failed to open {app_name}: {str(e)}"
+                    "error": f"Failed to open {normalized_name}: {str(e)}"
                 }
 
         elif system == "Linux":
@@ -200,7 +259,7 @@ def open_app_tool(
             except Exception as e:
                 return {
                     "success": False,
-                    "error": f"Failed to open {app_name}: {str(e)}"
+                    "error": f"Failed to open {normalized_name}: {str(e)}"
                 }
 
         else:
@@ -211,7 +270,7 @@ def open_app_tool(
 
         return {
             "success": True,
-            "message": f"Opened {app_name}"
+            "message": f"Opened {normalized_name}"
         }
 
     except Exception as e:

@@ -98,6 +98,58 @@ class TestSafetyManagerAllowlists:
         assert safety.is_app_allowed("malware.exe") is False
         assert safety.is_app_allowed("evil_app") is False
 
+
+class TestASRNormalizationInSafety:
+    """Tests for ASR normalization in safety allowlist checks."""
+
+    def test_is_app_allowed_normalizes_sitting_to_settings(self):
+        """Test that 'sitting' is normalized to 'settings' and allowed if in allowlist."""
+        from assistant.tools.safety import SafetyManager
+        from assistant.config import Config
+
+        config = Config(app_allowlist=["ms-settings://"])
+        safety = SafetyManager(config)
+
+        # Test ASR normalization: "sitting" -> "settings"
+        assert safety.is_app_allowed("sitting") is True
+        assert safety.is_app_allowed("settings") is True
+
+    def test_is_app_allowed_normalizes_chrom_to_chrome(self):
+        """Test that 'chrom' is normalized to 'chrome'."""
+        from assistant.tools.safety import SafetyManager
+        from assistant.config import Config
+
+        config = Config(app_allowlist=["chrome.exe"])
+        safety = SafetyManager(config)
+
+        # Test ASR normalization: "chrom" -> "chrome"
+        assert safety.is_app_allowed("chrom") is True
+        assert safety.is_app_allowed("chrome") is True
+
+    def test_is_app_allowed_normalizes_spot_to_spotify(self):
+        """Test that 'spot' is normalized to 'spotify'."""
+        from assistant.tools.safety import SafetyManager
+        from assistant.config import Config
+
+        config = Config(app_allowlist=["spotify.exe"])
+        safety = SafetyManager(config)
+
+        # Test ASR normalization: "spot" -> "spotify"
+        assert safety.is_app_allowed("spot") is True
+        assert safety.is_app_allowed("spotify") is True
+
+    def test_is_app_allowed_normalizes_yt_to_youtube(self):
+        """Test that 'yt' is normalized to 'youtube'."""
+        from assistant.tools.safety import SafetyManager
+        from assistant.config import Config
+
+        config = Config(app_allowlist=["chrome.exe"])
+        safety = SafetyManager(config)
+
+        # Test ASR normalization: "yt" -> "youtube"
+        # Note: youtube maps to chrome.exe in APP_ALIASES
+        assert safety.is_app_allowed("yt") is True
+
     def test_is_path_allowed_validates_path_traversal(self, tmp_path):
         """Test that is_path_allowed blocks path traversal attempts."""
         from assistant.tools.safety import SafetyManager

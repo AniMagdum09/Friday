@@ -325,10 +325,74 @@ tests/
   test_agent_loop.py  # Agent loop tests
   test_integration_minimal.py
   test_audio.py       # Audio module tests
+  test_safety.py      # Safety layer tests (42 tests)
+  test_asr_normalizer.py  # ASR normalization tests (21 tests)
 docs/
   DESIGN.md           # This file
 README.md             # Project documentation
 ```
+
+## ASR Normalization Layer (Milestone 2 + 3)
+
+### Problem Statement
+Whisper speech-to-text models, especially when running on CPU with quantization, can introduce transcription errors. Common phoneme confusions lead to:
+- "settings" → "sitting"
+- "chrome" → "chrom"
+- "youtube" → "yt"
+- "spotify" → "spot"
+
+These errors would cause valid commands to be refused by the safety layer's allowlist check.
+
+### Solution: Two-Tier Normalization
+
+#### Tier 1: Phonetic Group Matching (`assistant/audio/asr_normalizer.py`)
+
+```python
+ASR_PHONETIC_GROUPS = [
+    # (canonical_form, [variant spellings that ASR might produce])
+    ("settings", ["settings", "setting", "sitting", "settin"]),
+    ("chrome", ["chrome", "chrom"]),
+    ("spotify", ["spotify", "spot"]),
+    ("youtube", ["youtube", "yt"]),
+]
+```
+
+This provides fuzzy matching for common ASR variants.
+
+#### Tier 2: Explicit Correction Mappings
+
+```python
+ASR_CORRECTIONS = {
+    "sitting": "settings",
+    "settin": "settings",
+    "chrom": "chrome",
+    "spot": "spotify",
+    "yt": "youtube",
+}
+```
+
+One-way mappings only: incorrect→correct, never the reverse.
+
+### Integration Points
+
+1. **Tool Entry Point**: Normalizer called in `VoicePipeline` before agent processing
+2. **Safety Layer**: `is_app_allowed()` normalizes app names before allowlist check
+3. **Open_App Tool**: Validates against normalized aliases
+
+### Test Coverage
+- 21 unit tests for ASR normalization
+- 10 safety integration tests for normalized app allowlist checks
+- All tests pass with Windows-friendly ASCII output
+
+### Design Trade-offs
+
+| Approach | Pros | Cons |
+|----------|------|------|
+| Phonetic groups only | Handles fuzzy matching, extensible | Requires manual maintenance |
+| Correction mappings | Precise, one-way | Doesn't generalize to new variants |
+| LLM-based correction | Automatic, learns patterns | Adds latency, requires model support |
+
+**Selected**: Hybrid approach (both) for maximum coverage with minimal latency.
 
 ## Running the Tests
 

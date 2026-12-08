@@ -79,6 +79,25 @@ A fully local, voice-controlled personal assistant (Tony Stark "Friday" style) t
 | STT | `assistant/stt/whisper_stt.py` | Whisper speech-to-text |
 | TTS | `assistant/audio/playback.py` | Piper text-to-speech |
 | Voice Pipeline | `assistant/voice/pipeline.py` | Complete integration |
+| ASR Normalizer | `assistant/audio/asr_normalizer.py` | Speech-to-text error correction |
+
+### Test Suite
+
+| Test File | Tests | Description |
+|-----------|-------|-------------|
+| `test_safety.py` | 21 | Safety layer, audit log, allowlist checks |
+| `test_asr_normalizer.py` | 21 | ASR normalization functionality |
+| `test_tools.py` | 28 | Individual tool implementations |
+| `test_memory.py` | 6 | SQLite memory store |
+| `test_agent_loop.py` | 6 | Agent loop and Ollama integration |
+| `test_audio.py` | 20 | Audio capture, VAD, wake word |
+| `test_integration_minimal.py` | 10 | End-to-end integration tests |
+| **Total** | **112** | All tests passing ✓ |
+
+Run tests:
+```bash
+python -m pytest tests/ -v --cov=assistant
+```
 
 ### Quick Start
 

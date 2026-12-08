@@ -6,6 +6,7 @@ from typing import Dict, Any, List, Optional, Tuple
 from assistant.config import Config
 from assistant.memory.store import MemoryStore
 from assistant.tools.registry import ToolRegistry
+from assistant.audio.asr_normalizer import normalize_app, normalize_text
 
 
 class AgentLoop:
@@ -20,6 +21,8 @@ When a user asks you to do something:
 1. If it's a simple query you can answer directly, do so
 2. If it requires a tool, call the appropriate tool
 3. Always provide a clear, helpful response
+
+Note: Transcribed text may contain errors. Handle common ASR errors (e.g., "sitting" for "setting") gracefully. Use the open_app tool with any reasonable name for the requested application.
 
 Be concise but thorough. If unsure, ask for clarification or say you can't do that.
 """
@@ -160,16 +163,20 @@ Be concise but thorough. If unsure, ask for clarification or say you can't do th
         """Process user input and return a response.
 
         Args:
-            user_input: The user's message
+            user_input: The user's message (transcribed by ASR)
 
         Returns:
             Dictionary with response content and metadata
         """
-        # Store user turn in memory
+        # Store original user turn in memory (for audit/logging)
         self.memory.add_conversation_turn("user", user_input)
 
-        # Build messages and call Ollama
-        messages = self._build_messages(user_input)
+        # Apply ASR normalization to the user input before sending to LLM
+        # This helps correct common transcription errors like "sitting" -> "setting"
+        normalized_input = normalize_text(user_input)
+
+        # Build messages and call Ollama with normalized input
+        messages = self._build_messages(normalized_input)
         response, error = self._call_ollama(messages)
 
         if error:

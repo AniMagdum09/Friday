@@ -28,7 +28,8 @@ class Config:
     # Tool settings
     app_allowlist: List[str] = field(default_factory=lambda: [
         "notepad.exe", "calc.exe", "chrome.exe", "firefox.exe",
-        "code.exe", "explorer.exe", "discord.exe", "spotify.exe"
+        "code.exe", "explorer.exe", "discord.exe", "spotify.exe",
+        "ms-settings://"
     ])
 
     # File access
