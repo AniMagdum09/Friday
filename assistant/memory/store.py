@@ -6,6 +6,8 @@ from datetime import datetime
 from typing import List, Optional, Dict, Any
 from contextlib import contextmanager
 
+from assistant.memory.context import ConversationContext
+
 
 class MemoryStore:
     """Handles short-term conversation memory and long-term facts storage."""
@@ -160,3 +162,9 @@ class MemoryStore:
                 (timer_id,)
             )
         return cursor.rowcount > 0
+
+    def get_conversation_context(self) -> ConversationContext:
+        """Get or create the conversation context manager."""
+        if not hasattr(self, '_conversation_context'):
+            self._conversation_context = ConversationContext(self)
+        return self._conversation_context

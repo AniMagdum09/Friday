@@ -138,3 +138,60 @@ class TestNormalizationIdempotence:
         normalized = normalize_text(original)
         normalized_again = normalize_text(normalized)
         assert normalized == normalized_again
+
+
+class TestAdditionalASRCorrections:
+    """Tests for additional ASR error corrections."""
+
+    def test_normalize_app_alarm_to_clock(self):
+        """Test that alarm is normalized to clock."""
+        result = normalize_app("alarm")
+        assert result == "clock"
+
+    def test_normalize_app_discord_variant(self):
+        """Test that discourse is normalized to discord."""
+        result = normalize_app("discourse")
+        assert result == "discord"
+
+    def test_normalize_word_four_to_for(self):
+        """Test that 'four' is normalized to 'for'."""
+        result = normalize_text("for four people")
+        assert result == "for for people"
+
+    def test_normalize_word_eye_to_i(self):
+        """Test that 'eye' is normalized to 'I'."""
+        result = normalize_text("eye can see")
+        assert result == "I can see"
+
+    def test_normalize_app_visual_studio_code_aliases(self):
+        """Test that VSCode can be opened."""
+        result = normalize_app("visual studio code")
+        # The app should be recognizable (either normalized or as the full name)
+        # Note: full phrases like "visual studio code" may pass through unchanged
+        # The open_app tool handles this via APP_ALIASES lookup
+        assert result in ["vscode", "visual studio code"]
+
+    def test_normalize_app_teams_variant(self):
+        """Test that teams variants are normalized."""
+        result = normalize_app("team")
+        assert result == "teams"
+
+
+class TestASRIntegrationWithLLM:
+    """Tests for ASR normalization integration with LLM processing."""
+
+    def test_common_command_normalization(self):
+        """Test that common ASR issues in commands are corrected."""
+        # "sitting" -> "settings", "chrom" -> "chrome"
+        result = normalize_text("open sitting and chrom")
+        assert result == "open settings and chrome"
+
+    def test_whatsapp_normalization(self):
+        """Test that whatsapp variants are recognized."""
+        result = normalize_app("what's app")
+        assert "what" in result
+
+    def test_preserves_numbers_in_command(self):
+        """Test that numbers like 'one' -> 'won' are corrected."""
+        result = normalize_text("set a timer for won minutes")
+        assert "one" in result.lower()

@@ -16,6 +16,7 @@ ASR_CORRECTIONS = {
     # Common "sitting" -> "settings" (ASR often confuses these)
     "sitting": "settings",
     "settin": "settings",
+    "setting": "settings",
     "sutting": "opening",
 
     # App name confusions (ASR mishearing)
@@ -25,6 +26,7 @@ ASR_CORRECTIONS = {
 
     # "I" vs "eye" confusions
     "eye": "I",
+    "i": "I",
 
     # Common word confusions due to ASR
     "four": "for",
@@ -35,6 +37,19 @@ ASR_CORRECTIONS = {
     # Date/time confusions
     "sicks": "six",
     "din": "ten",
+    "ten": "ten",
+
+    # Number confusions
+    "won": "one",
+    "won't": "one",
+    "forr": "for",
+
+    # "Play" vs "Pause" confusions (common in voice commands)
+    "pley": "play",
+    "paws": "pause",
+
+    # "Next" confusions
+    "nex": "next",
 }
 
 # Phonetic groups for app name variations
@@ -42,18 +57,20 @@ ASR_CORRECTIONS = {
 # The first element is ALWAYS the canonical (correct) form
 ASR_PHONETIC_GROUPS = [
     # App name variations - canonical form first
-    ("chrome", ["chromium", "chrom"]),
-    ("spotify", ["spot"]),
-    ("vscode", ["vsc"]),
-    ("notepad", ["notes", "note"]),
-    ("calculator", ["calc", "calculator.exe"]),
-    ("discord", ["discourse"]),
-    ("teams", ["microsoft teams", "ms teams"]),
-    ("youtube", ["yt"]),
-    ("settings", ["sitting", "settin", "setting"]),
-    ("outlook", ["email", "mail"]),
-    ("slack", ["slacks"]),
-    ("whatsapp", ["what's app", "what'sap"]),
+    ("chrome", ["chromium", "chrom", "crome", "krome"]),
+    ("spotify", ["spot", "spots", "spoty", "spofiy"]),
+    ("vscode", ["vsc", "vscod", "code"]),
+    ("notepad", ["notes", "note", "notepads", "note pad"]),
+    ("calculator", ["calc", "calculatior", "calculater", "calc", "calulator"]),
+    ("discord", ["discourse", "discor", "disord", "disc"]),
+    ("teams", ["microsoft teams", "ms teams", "msteams", "teams", "team"]),
+    ("youtube", ["yt", "yute", "you tube", "youtube", "tub"]),
+    ("settings", ["sitting", "settin", "setting", "settings", "settins"]),
+    ("outlook", ["email", "mail", "outllok", "outlk"]),
+    ("slack", ["slacks", "slack", "slak", "slakc"]),
+    ("whatsapp", ["what's app", "what'sap", "whats ap", "whatsapp", "wap"]),
+    ("clock", ["alarm", "cloc", "clock", "clok"]),
+    ("calendar", ["calender", "calandar", "calendar", "kalendr"]),
 ]
 
 # App names that can be opened (for direct lookup)
@@ -61,10 +78,13 @@ APP_NAMES: Set[str] = {
     # Windows executables
     "chrome", "google chrome", "spotify", "spotify web", "vscode",
     "visual studio code", "notepad", "text editor", "calculator",
-    "clock", "calendar", "slack", "discord", "teams", "zoom",
+    "clock", "alarm", "calendar", "slack", "discord", "teams", "zoom",
     "terminal", "cmd", "command prompt", "setting", "settings",
     "sitting", "calc", "calculatior", "explorer", "file explorer",
-    "outlook", "email", "task manager", "taskmgr", "system monitor",
+    "outlook", "email", "mail", "task manager", "taskmgr", "system monitor",
+    "youtube", "yt", "timer", "timers",
+    # Common ASR error variants
+    "crome", "chrom", "clok", "cloc",
 }
 
 
