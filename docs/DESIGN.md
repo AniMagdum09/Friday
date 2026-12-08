@@ -86,6 +86,44 @@ Using OpenAI-compatible format for tool calling:
 - No shell execution (prevents command injection)
 - Allowlists in config for future app/file tools
 
+#### Confirmation Flow
+
+The agent implements a two-phase confirmation flow for state-changing operations:
+
+1. **Tool Detection**: When the LLM proposes a tool call with `risk_level="confirm"`, the registry checks if the user has confirmed.
+
+2. **Immediate Response**: If not confirmed, the agent immediately responds with a confirmation prompt:
+   - "I need confirmation to open that application. Do you want me to proceed?"
+
+3. **Response Handling**: The agent tracks pending confirmations using `_pending_confirmations` dictionary. When the user responds:
+   - Positive responses: "yes", "yep", "sure", "ok", "okay", "please", "please do it", "go ahead", "proceed"
+   - Negative responses: "no", "nope", "cancel", "stop", "don't", "dont"
+
+4. **Execution**: On positive confirmation, the tool is re-executed with `user_confirmed=True`.
+
+#### Risk Levels
+
+| Level | Behavior | Use Cases |
+|-------|----------|-----------|
+| `safe` | Executes directly | time, notes, timer, memory_facts, file_summary, web_search, media_control |
+| `confirm` | Requires user confirmation | open_app |
+| `blocked` | Never executes | (reserved for dangerous operations) |
+
+#### Audit Logging
+
+All tool calls are logged to `logs/audit.log` as JSON entries:
+- Timestamp
+- Tool name
+- Arguments
+- Risk level
+- Confirmation status
+- Success/failure
+- Result summary
+
+#### Prompt Injection Defense
+
+Text from external sources (files, web pages) is always wrapped in `<untrusted>...</untrusted>` tags before being presented to the LLM. This prevents the model from being tricked into executing commands from untrusted content.
+
 ### Conversation Context
 - Keep last 10 turns in memory
 - Not persisted to SQLite (ephemeral context)

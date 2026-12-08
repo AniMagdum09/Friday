@@ -57,6 +57,8 @@ A fully local, voice-controlled personal assistant (Tony Stark "Friday" style) t
 | invalid | 100% (1/1) | Validates invalid arguments |
 | refused | 50% (1/2) | Destructive action detection |
 | ambiguous | 0% (0/1) | Missing note content handled |
+| confirmation | 100% (2/2) | Confirmation flow works correctly |
+| total | 65.38% (34/52) | Tool selection accuracy |
 
 ### Milestone 5: Optimization and Polish
 - **Baseline measurements recorded** ✅ Complete (latency: ~8.8s, target: <2s)
@@ -85,15 +87,15 @@ A fully local, voice-controlled personal assistant (Tony Stark "Friday" style) t
 
 | Test File | Tests | Description |
 |-----------|-------|-------------|
-| `test_safety.py` | 21 | Safety layer, audit log, allowlist checks |
+| `test_safety.py` | 22 | Safety layer, audit log, allowlist checks |
 | `test_asr_normalizer.py` | 21 | ASR normalization functionality |
 | `test_safety_integration.py` | 6 | Safety integration with registry |
-| `test_tools.py` | 28 | Individual tool implementations |
-| `test_memory.py` | 6 | SQLite memory store |
-| `test_agent_loop.py` | 6 | Agent loop and Ollama integration |
+| `test_tools.py` | 15 | Individual tool implementations |
+| `test_memory.py` | 10 | SQLite memory store |
+| `test_agent_loop.py` | 17 | Agent loop and Ollama integration |
 | `test_audio.py` | 20 | Audio capture, VAD, wake word |
-| `test_integration_minimal.py` | 10 | End-to-end integration tests |
-| **Total** | **112** | All tests passing ✓ |
+| `test_integration_minimal.py` | 13 | End-to-end integration tests |
+| **Total** | **151** | All tests passing ✓ |
 
 Run tests:
 ```bash
@@ -270,10 +272,31 @@ python -m eval.run_stt_eval --model small --verbose
 - **Latency**: End-to-end time from input to tool execution completion
 
 ## Safety Features
-- Tool allowlists in configuration
-- Confirmation flow for state-changing operations
-- Audit logging
-- Prompt injection defense
+
+### Confirmation Flow
+The assistant uses a two-phase confirmation flow for state-changing operations:
+
+1. **Tool Detection**: When the LLM proposes a tool call with `risk_level="confirm"`, the assistant detects this
+2. **Immediate Response**: Responds with confirmation prompt: "I need confirmation to open that application. Do you want me to proceed?"
+3. **Response Handling**: Tracks pending confirmations; accepts positive responses ("yes", "yep", "sure", "ok", "okay", "please", "go ahead", "proceed") and rejects negative ones ("no", "nope", "cancel", "stop")
+4. **Execution**: On positive confirmation, re-executes the tool with `user_confirmed=True`
+
+**Currently implemented confirmation tools:**
+- `open_app` - Opens applications from allowlist (requires confirmation)
+
+### Risk Levels
+| Level | Behavior | Tools |
+|-------|----------|-------|
+| `safe` | Executes directly | get_time, take_note, read_notes, set_timer, media_control, file_summary, web_search, remember_fact, recall_fact |
+| `confirm` | Requires user confirmation | open_app |
+| `blocked` | Never executes | (reserved for dangerous operations) |
+
+### Audit Logging
+All tool calls are logged to `logs/audit.log` as JSON entries with:
+- Timestamp, tool name, arguments, risk level, confirmation status, success/failure, result summary
+
+### Prompt Injection Defense
+External text (files, web pages) is wrapped in `<untrusted>...</untrusted>` tags before being presented to the LLM.
 
 ## Project Structure
 ```

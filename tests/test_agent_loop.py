@@ -242,3 +242,160 @@ class TestAgentLoopIntegration:
             notes = memory.get_notes()
             assert len(notes) == 1
             assert notes[0]["content"] == "Buy groceries"
+
+
+class TestConfirmationFlow:
+    """Tests for the confirmation flow in AgentLoop."""
+
+    @pytest.fixture
+    def mock_memory(self):
+        """Create a mock memory store."""
+        import tempfile
+        from assistant.memory.store import MemoryStore
+        with tempfile.TemporaryDirectory() as tmpdir:
+            db_path = f"{tmpdir}/test_agent.db"
+            memory = MemoryStore(db_path=db_path)
+            yield memory
+
+    @pytest.fixture
+    def mock_config(self):
+        """Create a test config."""
+        from assistant.config import Config
+        return Config(model_name="qwen2.5:7b-instruct")
+
+    @pytest.fixture
+    def registry_with_confirm_tool(self):
+        """Create a registry with open_app tool (confirm risk level)."""
+        from assistant.tools.registry import ToolRegistry
+        registry = ToolRegistry()
+        registry._tools.clear()
+        registry._schemas.clear()
+
+        from assistant.tools.open_app import open_app_tool, TOOL_SCHEMA as open_app_schema
+        registry.register("open_app", open_app_schema, open_app_tool, risk_level="confirm")
+
+        return registry
+
+    def test_is_confirmation_response_detects_yes(self, mock_config, mock_memory):
+        """Test that 'yes' is detected as a positive confirmation response."""
+        from assistant.llm.agent_loop import AgentLoop
+
+        agent = AgentLoop(config=mock_config, memory=mock_memory)
+
+        # Set up pending confirmation
+        agent._pending_confirmations["open_app_test"] = {
+            "tool_name": "open_app",
+            "arguments": {"app_name": "notepad.exe"},
+            "tool_call_id": "test_id"
+        }
+
+        is_request, is_confirmed = agent._is_confirmation_response("yes")
+        assert is_request is True
+        assert is_confirmed is True
+
+    def test_is_confirmation_response_detects_no(self, mock_config, mock_memory):
+        """Test that 'no' is detected as a negative confirmation response."""
+        from assistant.llm.agent_loop import AgentLoop
+
+        agent = AgentLoop(config=mock_config, memory=mock_memory)
+
+        # Set up pending confirmation
+        agent._pending_confirmations["open_app_test"] = {
+            "tool_name": "open_app",
+            "arguments": {"app_name": "notepad.exe"},
+            "tool_call_id": "test_id"
+        }
+
+        is_request, is_confirmed = agent._is_confirmation_response("no")
+        assert is_request is True
+        assert is_confirmed is False
+
+    def test_is_confirmation_response_rejects_without_pending(self, mock_config, mock_memory):
+        """Test that confirmation detection returns False when no pending confirmations."""
+        from assistant.llm.agent_loop import AgentLoop
+
+        agent = AgentLoop(config=mock_config, memory=mock_memory)
+        # No pending confirmations
+
+        is_request, is_confirmed = agent._is_confirmation_response("yes")
+        assert is_request is False
+        assert is_confirmed is False
+
+    def test_confirmation_flow_yes_executes_tool(self, mock_config, mock_memory, registry_with_confirm_tool):
+        """Test that saying 'yes' executes the pending tool with confirmation."""
+        from assistant.llm.agent_loop import AgentLoop
+
+        agent = AgentLoop(config=mock_config, memory=mock_memory, registry=registry_with_confirm_tool)
+
+        # Set up pending confirmation
+        agent._pending_confirmations["open_app_test"] = {
+            "tool_name": "open_app",
+            "arguments": {"app_name": "notepad.exe"},
+            "tool_call_id": "test_id"
+        }
+
+        # User says "yes"
+        result = agent._handle_confirmation_response("yes")
+
+        assert "response" in result
+        # The tool may fail if notepad.exe doesn't exist, but confirmation should work
+        assert result["done"] is True
+
+    def test_confirmation_flow_no_cancels_tool(self, mock_config, mock_memory, registry_with_confirm_tool):
+        """Test that saying 'no' cancels the pending tool execution."""
+        from assistant.llm.agent_loop import AgentLoop
+
+        agent = AgentLoop(config=mock_config, memory=mock_memory, registry=registry_with_confirm_tool)
+
+        # Set up pending confirmation
+        agent._pending_confirmations["open_app_test"] = {
+            "tool_name": "open_app",
+            "arguments": {"app_name": "notepad.exe"},
+            "tool_call_id": "test_id"
+        }
+
+        # User says "no"
+        result = agent._handle_confirmation_response("no")
+
+        assert "response" in result
+        assert "cancelled" in result["response"].lower()
+        assert result["done"] is True
+        # Verify pending confirmation is cleared
+        assert len(agent._pending_confirmations) == 0
+
+    def test_process_handles_confirmation_response_first(self, mock_config, mock_memory, registry_with_confirm_tool):
+        """Test that process() checks for confirmation response first."""
+        from assistant.llm.agent_loop import AgentLoop
+
+        agent = AgentLoop(config=mock_config, memory=mock_memory, registry=registry_with_confirm_tool)
+
+        # Set up pending confirmation
+        agent._pending_confirmations["open_app_test"] = {
+            "tool_name": "open_app",
+            "arguments": {"app_name": "notepad.exe"},
+            "tool_call_id": "test_id"
+        }
+
+        # User says "yes" - should handle confirmation, not call LLM
+        result = agent.process("yes")
+
+        # Should not have called the LLM, so response should be from confirmation handler
+        assert "response" in result
+        assert result["done"] is True
+        # Pending confirmation should be cleared
+        assert len(agent._pending_confirmations) == 0
+
+    def test_confirmation_variations_accepted(self, mock_config, mock_memory):
+        """Test various 'yes' responses are accepted."""
+        from assistant.llm.agent_loop import AgentLoop
+
+        agent = AgentLoop(config=mock_config, memory=mock_memory)
+
+        agent._pending_confirmations["test"] = {"tool_name": "test", "arguments": {}}
+
+        positive_responses = ["yes", "yep", "sure", "ok", "okay", "please", "go ahead", "proceed", "yes please"]
+
+        for resp in positive_responses:
+            is_request, is_confirmed = agent._is_confirmation_response(resp)
+            assert is_request is True, f"'{resp}' should be a confirmation request"
+            assert is_confirmed is True, f"'{resp}' should be confirmed"
