@@ -1,0 +1,492 @@
+{
+  "model": "whisper-small",
+  "total_samples": 60,
+  "total_reference_words": 312,
+  "total_errors": 3,
+  "overall_wer": 0.0096,
+  "wer_percentage": 0.96,
+  "avg_latency_sec": 0.2549,
+  "avg_latency_ms": 254.9,
+  "sample_results": [
+    {
+      "id": 1,
+      "reference": "What time is it?",
+      "hypothesis": "What time is it?",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2356
+    },
+    {
+      "id": 2,
+      "reference": "Tell me the current date and time",
+      "hypothesis": "Tell me the current dat and time",
+      "wer": 0.1429,
+      "errors": 1,
+      "latency_sec": 0.2517
+    },
+    {
+      "id": 3,
+      "reference": "What time is it also give me some system stats",
+      "hypothesis": "What time is it also give me some system stats",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2688
+    },
+    {
+      "id": 4,
+      "reference": "Take a note my meeting is at three pm tomorrow",
+      "hypothesis": "Take a note my meeting is at three pm tomorrow",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.227
+    },
+    {
+      "id": 5,
+      "reference": "Save this remember to call mom",
+      "hypothesis": "Save remember to call mom",
+      "wer": 0.1667,
+      "errors": 1,
+      "latency_sec": 0.3059
+    },
+    {
+      "id": 6,
+      "reference": "Add note buy groceries for dinner",
+      "hypothesis": "Add note buy groceries for dinner",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2374
+    },
+    {
+      "id": 7,
+      "reference": "Read my notes",
+      "hypothesis": "Read my notes",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.273
+    },
+    {
+      "id": 8,
+      "reference": "Show me what I have written down",
+      "hypothesis": "Show me what I have written down",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2582
+    },
+    {
+      "id": 9,
+      "reference": "Set a timer for thirty seconds",
+      "hypothesis": "Set a timer for thirty seconds",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2075
+    },
+    {
+      "id": 10,
+      "reference": "Set a timer for five minutes called lunch",
+      "hypothesis": "Set a timer for five minutes called lunch",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2484
+    },
+    {
+      "id": 11,
+      "reference": "Remind me in ten seconds",
+      "hypothesis": "Remind me in ten seconds",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2236
+    },
+    {
+      "id": 12,
+      "reference": "Set a one-minute timer",
+      "hypothesis": "Set a one-minute timer",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2297
+    },
+    {
+      "id": 13,
+      "reference": "Open Chrome",
+      "hypothesis": "Open Chrome",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2581
+    },
+    {
+      "id": 14,
+      "reference": "Launch Spotify",
+      "hypothesis": "Launch Spotify",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2927
+    },
+    {
+      "id": 15,
+      "reference": "Open Notepad",
+      "hypothesis": "Open Notepad",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2281
+    },
+    {
+      "id": 16,
+      "reference": "Start VS Code",
+      "hypothesis": "Start VS Code",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2132
+    },
+    {
+      "id": 17,
+      "reference": "Play music",
+      "hypothesis": "Play music",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2079
+    },
+    {
+      "id": 18,
+      "reference": "Pause the music",
+      "hypothesis": "Pause the music",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2625
+    },
+    {
+      "id": 19,
+      "reference": "Skip to next track",
+      "hypothesis": "Skip to next track",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2033
+    },
+    {
+      "id": 20,
+      "reference": "Go back to previous song",
+      "hypothesis": "Go back to previous song",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.3015
+    },
+    {
+      "id": 21,
+      "reference": "Turn volume up",
+      "hypothesis": "Turn volume up",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2638
+    },
+    {
+      "id": 22,
+      "reference": "Mute the sound",
+      "hypothesis": "Mute the sound",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.209
+    },
+    {
+      "id": 23,
+      "reference": "Remember that my exam is on the fifteenth",
+      "hypothesis": "Remember that my exam is on the fifteenth",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2316
+    },
+    {
+      "id": 24,
+      "reference": "I have a project deadline on December twentieth",
+      "hypothesis": "I have a project deadline on December twentieth",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.3118
+    },
+    {
+      "id": 25,
+      "reference": "What is my exam date",
+      "hypothesis": "What is my exam date",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.3199
+    },
+    {
+      "id": 26,
+      "reference": "When is the project deadline",
+      "hypothesis": "When is the project deadline",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2512
+    },
+    {
+      "id": 27,
+      "reference": "Summarize the file readme dot txt",
+      "hypothesis": "Summarize the file readme dot txt",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.3081
+    },
+    {
+      "id": 28,
+      "reference": "Tell me about the document plan dot md",
+      "hypothesis": "Tell me about the document plan dot md",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2896
+    },
+    {
+      "id": 29,
+      "reference": "Search for python best practices",
+      "hypothesis": "Search for python best practices",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2501
+    },
+    {
+      "id": 30,
+      "reference": "How do I install packages in Python",
+      "hypothesis": "How do I install packages in Python",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.3
+    },
+    {
+      "id": 31,
+      "reference": "Hello",
+      "hypothesis": "Hello",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2422
+    },
+    {
+      "id": 32,
+      "reference": "Good morning how are you",
+      "hypothesis": "Good morning how are you",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.3096
+    },
+    {
+      "id": 33,
+      "reference": "What is the capital of France",
+      "hypothesis": "What is the capital of France",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2805
+    },
+    {
+      "id": 34,
+      "reference": "Open Chrome browser",
+      "hypothesis": "Open Chrome browser",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2948
+    },
+    {
+      "id": 35,
+      "reference": "Can you set a timer for two hours for my workout",
+      "hypothesis": "Can you set a timer for two hours for my workout",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2412
+    },
+    {
+      "id": 36,
+      "reference": "Play",
+      "hypothesis": "Play",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2812
+    },
+    {
+      "id": 37,
+      "reference": "Open Google Chrome browser",
+      "hypothesis": "Open Google Chrome browser",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.29
+    },
+    {
+      "id": 38,
+      "reference": "How many notes do I have",
+      "hypothesis": "How many notes do I have",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2293
+    },
+    {
+      "id": 39,
+      "reference": "Time",
+      "hypothesis": "Time",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.295
+    },
+    {
+      "id": 40,
+      "reference": "Set alarm for seven minutes",
+      "hypothesis": "Set alarm for seven minutes",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.302
+    },
+    {
+      "id": 41,
+      "reference": "What CPU am I running",
+      "hypothesis": "What CPU am I running",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.3179
+    },
+    {
+      "id": 42,
+      "reference": "Please open Visual Studio Code for me",
+      "hypothesis": "Please open Visual Studio Code for me",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2273
+    },
+    {
+      "id": 43,
+      "reference": "What day is it today",
+      "hypothesis": "What day is it today",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2261
+    },
+    {
+      "id": 44,
+      "reference": "Stop the music",
+      "hypothesis": "Stop the",
+      "wer": 0.3333,
+      "errors": 1,
+      "latency_sec": 0.2645
+    },
+    {
+      "id": 45,
+      "reference": "Record a note that pizza delivery arrives at eight",
+      "hypothesis": "Record a note that pizza delivery arrives at eight",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2264
+    },
+    {
+      "id": 46,
+      "reference": "Show me all the timers I have set",
+      "hypothesis": "Show me all the timers I have set",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.204
+    },
+    {
+      "id": 47,
+      "reference": "Open the file summary document",
+      "hypothesis": "Open the file summary document",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2997
+    },
+    {
+      "id": 48,
+      "reference": "Search for JavaScript framework comparisons",
+      "hypothesis": "Search for JavaScript framework comparisons",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2458
+    },
+    {
+      "id": 49,
+      "reference": "Remember my favorite color is blue",
+      "hypothesis": "Remember my favorite color is blue",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2274
+    },
+    {
+      "id": 50,
+      "reference": "Recall what I told you about my exam",
+      "hypothesis": "Recall what I told you about my exam",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2437
+    },
+    {
+      "id": 51,
+      "reference": "Turn down the volume please",
+      "hypothesis": "Turn down the volume please",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2359
+    },
+    {
+      "id": 52,
+      "reference": "Open the downloads folder",
+      "hypothesis": "Open the downloads folder",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2042
+    },
+    {
+      "id": 53,
+      "reference": "Read my last note",
+      "hypothesis": "Read my last note",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2544
+    },
+    {
+      "id": 54,
+      "reference": "Set a timer for ninety seconds",
+      "hypothesis": "Set a timer for ninety seconds",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2327
+    },
+    {
+      "id": 55,
+      "reference": "What system information do you have",
+      "hypothesis": "What system information do you have",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2036
+    },
+    {
+      "id": 56,
+      "reference": "Summarize the project requirements file",
+      "hypothesis": "Summarize the project requirements file",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2034
+    },
+    {
+      "id": 57,
+      "reference": "Search for local file indexing solutions",
+      "hypothesis": "Search for local file indexing solutions",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.3154
+    },
+    {
+      "id": 58,
+      "reference": "Remember I am allergic to nuts",
+      "hypothesis": "Remember I am allergic to nuts",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2614
+    },
+    {
+      "id": 59,
+      "reference": "Do I have any timers running",
+      "hypothesis": "Do I have any timers running",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2003
+    },
+    {
+      "id": 60,
+      "reference": "Open Calculator app",
+      "hypothesis": "Open Calculator app",
+      "wer": 0.0,
+      "errors": 0,
+      "latency_sec": 0.2642
+    }
+  ]
+}

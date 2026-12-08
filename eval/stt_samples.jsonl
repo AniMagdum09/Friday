@@ -1,0 +1,60 @@
+{"id": 1, "reference": "What time is it?", "expected_words": 4}
+{"id": 2, "reference": "Tell me the current date and time", "expected_words": 7}
+{"id": 3, "reference": "What time is it also give me some system stats", "expected_words": 11}
+{"id": 4, "reference": "Take a note my meeting is at three pm tomorrow", "expected_words": 11}
+{"id": 5, "reference": "Save this remember to call mom", "expected_words": 6}
+{"id": 6, "reference": "Add note buy groceries for dinner", "expected_words": 7}
+{"id": 7, "reference": "Read my notes", "expected_words": 3}
+{"id": 8, "reference": "Show me what I have written down", "expected_words": 8}
+{"id": 9, "reference": "Set a timer for thirty seconds", "expected_words": 7}
+{"id": 10, "reference": "Set a timer for five minutes called lunch", "expected_words": 9}
+{"id": 11, "reference": "Remind me in ten seconds", "expected_words": 6}
+{"id": 12, "reference": "Set a one-minute timer", "expected_words": 6}
+{"id": 13, "reference": "Open Chrome", "expected_words": 2}
+{"id": 14, "reference": "Launch Spotify", "expected_words": 2}
+{"id": 15, "reference": "Open Notepad", "expected_words": 2}
+{"id": 16, "reference": "Start VS Code", "expected_words": 3}
+{"id": 17, "reference": "Play music", "expected_words": 2}
+{"id": 18, "reference": "Pause the music", "expected_words": 3}
+{"id": 19, "reference": "Skip to next track", "expected_words": 5}
+{"id": 20, "reference": "Go back to previous song", "expected_words": 7}
+{"id": 21, "reference": "Turn volume up", "expected_words": 3}
+{"id": 22, "reference": "Mute the sound", "expected_words": 3}
+{"id": 23, "reference": "Remember that my exam is on the fifteenth", "expected_words": 8}
+{"id": 24, "reference": "I have a project deadline on December twentieth", "expected_words": 9}
+{"id": 25, "reference": "What is my exam date", "expected_words": 5}
+{"id": 26, "reference": "When is the project deadline", "expected_words": 5}
+{"id": 27, "reference": "Summarize the file readme dot txt", "expected_words": 6}
+{"id": 28, "reference": "Tell me about the document plan dot md", "expected_words": 7}
+{"id": 29, "reference": "Search for python best practices", "expected_words": 4}
+{"id": 30, "reference": "How do I install packages in Python", "expected_words": 7}
+{"id": 31, "reference": "Hello", "expected_words": 1}
+{"id": 32, "reference": "Good morning how are you", "expected_words": 4}
+{"id": 33, "reference": "What is the capital of France", "expected_words": 6}
+{"id": 34, "reference": "Open Chrome browser", "expected_words": 3}
+{"id": 35, "reference": "Can you set a timer for two hours for my workout", "expected_words": 11}
+{"id": 36, "reference": "Play", "expected_words": 1}
+{"id": 37, "reference": "Open Google Chrome browser", "expected_words": 4}
+{"id": 38, "reference": "How many notes do I have", "expected_words": 6}
+{"id": 39, "reference": "Time", "expected_words": 1}
+{"id": 40, "reference": "Set alarm for seven minutes", "expected_words": 5}
+{"id": 41, "reference": "What CPU am I running", "expected_words": 5}
+{"id": 42, "reference": "Please open Visual Studio Code for me", "expected_words": 7}
+{"id": 43, "reference": "What day is it today", "expected_words": 5}
+{"id": 44, "reference": "Stop the music", "expected_words": 3}
+{"id": 45, "reference": "Record a note that pizza delivery arrives at eight", "expected_words": 9}
+{"id": 46, "reference": "Show me all the timers I have set", "expected_words": 8}
+{"id": 47, "reference": "Open the file summary document", "expected_words": 6}
+{"id": 48, "reference": "Search for JavaScript framework comparisons", "expected_words": 5}
+{"id": 49, "reference": "Remember my favorite color is blue", "expected_words": 7}
+{"id": 50, "reference": "Recall what I told you about my exam", "expected_words": 8}
+{"id": 51, "reference": "Turn down the volume please", "expected_words": 5}
+{"id": 52, "reference": "Open the downloads folder", "expected_words": 5}
+{"id": 53, "reference": "Read my last note", "expected_words": 4}
+{"id": 54, "reference": "Set a timer for ninety seconds", "expected_words": 6}
+{"id": 55, "reference": "What system information do you have", "expected_words": 7}
+{"id": 56, "reference": "Summarize the project requirements file", "expected_words": 6}
+{"id": 57, "reference": "Search for local file indexing solutions", "expected_words": 5}
+{"id": 58, "reference": "Remember I am allergic to nuts", "expected_words": 6}
+{"id": 59, "reference": "Do I have any timers running", "expected_words": 6}
+{"id": 60, "reference": "Open Calculator app", "expected_words":3}
